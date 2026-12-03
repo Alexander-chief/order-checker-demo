@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>外贸订单异常核查台</title>
+  <style>
+    :root {
+      --ink: #17202a;
+      --muted: #607080;
+      --line: #dfe7ee;
+      --page: #f3f7f9;
+      --card: #ffffff;
+      --brand: #0f766e;
+      --brand-soft: #e7f6f3;
+      --danger: #b42318;
+      --danger-soft: #fff1f0;
+      --warning: #9a6700;
+      --warning-soft: #fff8df;
+      --success: #16794a;
+      --success-soft: #eaf8f0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, #dff5ef 0, transparent 28rem),
+        var(--page);
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    }
+
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+
+    .shell {
+      width: min(1440px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand);
+      box-shadow: 0 0 0 5px var(--brand-soft);
+    }
+
+    h1 {
+      margin: 12px 0 8px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -.04em;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 760px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .safe-badge {
+      flex: none;
+      margin-top: 21px;
+      padding: 10px 14px;
+      border: 1px solid #b9ddd7;
+      border-radius: 999px;
+      color: var(--brand);
+      background: rgba(255, 255, 255, .65);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .88);
+      box-shadow: 0 8px 24px rgba(24, 48, 64, .04);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stat-value {
+      margin-top: 8px;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: 0 16px 50px rgba(24, 48, 64, .07);
+      overflow: hidden;
+    }
+
+    .verify {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(320px, .75fr);
+      gap: 22px;
+      margin-bottom: 16px;
+      padding: 20px;
+      border: 1px solid #b9ddd7;
+      border-radius: 18px;
+      background:
+        linear-gradient(135deg, rgba(231, 246, 243, .96), rgba(255, 255, 255, .96));
+    }
+
+    .verify h2 {
+      margin: 3px 0 8px;
+      font-size: 18px;
+    }
+
+    .verify p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .verify-side {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .verify-summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid rgba(15, 118, 110, .16);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .84);
+    }
+
+    .verify-score {
+      color: var(--brand);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -.03em;
+    }
+
+    .verify-caption {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: right;
+    }
+
+    .verify-results {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .test-result {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border: 1px solid rgba(15, 118, 110, .13);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .74);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .test-mark {
+      flex: none;
+      width: 19px;
+      height: 19px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: var(--success);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .test-result.fail .test-mark { background: var(--danger); }
+    .test-name { color: var(--ink); font-weight: 700; }
+    .test-detail { color: var(--muted); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfdfe;
+    }
+
+    .toolbar input {
+      min-width: 260px;
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid #cad6df;
+      border-radius: 10px;
+      outline: none;
+      background: white;
+    }
+
+    .toolbar input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+
+    .toolbar select {
+      padding: 10px 34px 10px 12px;
+      border: 1px solid #cad6df;
+      border-radius: 10px;
+      background: white;
+    }
+
+    .button {
+      padding: 10px 14px;
+      border: 1px solid #cad6df;
+      border-radius: 10px;
+      color: var(--ink);
+      background: white;
+      font-weight: 700;
+    }
+
+    .button:hover { border-color: #8eabb9; }
+
+    .button.primary {
+      border-color: var(--brand);
+      color: white;
+      background: var(--brand);
+    }
+
+    .file-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .import-message {
+      display: none;
+      margin: 0 16px 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .import-message.success {
+      display: block;
+      color: var(--success);
+      border: 1px solid #b7dfc8;
+      background: var(--success-soft);
+    }
+
+    .import-message.error {
+      display: block;
+      color: var(--danger);
+      border: 1px solid #f1b9b4;
+      background: var(--danger-soft);
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      min-width: 1120px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 14px 13px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      color: #53636f;
+      background: #f7fafb;
+      font-size: 12px;
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fbfdfd; }
+    tbody tr.row-danger { background: #fffafa; }
+
+    .cell-main {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cell-sub {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .money { white-space: nowrap; }
+    .bad-price { color: var(--danger); font-weight: 800; }
+    .bad-stock { color: var(--danger); font-weight: 800; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-width: 280px;
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 5px 8px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tag.high {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .tag.medium {
+      color: var(--warning);
+      background: var(--warning-soft);
+    }
+
+    .tag.ok {
+      color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .status {
+      display: inline-flex;
+      padding: 6px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status.pending { color: var(--warning); background: var(--warning-soft); }
+    .status.confirmed { color: var(--danger); background: var(--danger-soft); }
+    .status.cleared { color: var(--success); background: var(--success-soft); }
+
+    .actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .mini-button {
+      padding: 7px 9px;
+      border: 1px solid #cad6df;
+      border-radius: 8px;
+      color: #384955;
+      background: white;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .mini-button.confirm { color: var(--danger); border-color: #f1b9b4; }
+    .mini-button.clear { color: var(--success); border-color: #b7dfc8; }
+
+    .suggestion {
+      max-width: 235px;
+      color: #4b5d69;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .empty {
+      display: none;
+      padding: 48px 20px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .method {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .method-card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .86);
+    }
+
+    .method-card h2 {
+      margin: 0 0 12px;
+      font-size: 17px;
+    }
+
+    .method-card p,
+    .method-card li {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .method-card ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .flow span {
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--brand);
+      background: var(--brand-soft);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .flow b { color: #a1b0ba; }
+
+    @media (max-width: 760px) {
+      .shell {
+        width: min(100% - 20px, 1440px);
+        padding-top: 20px;
+      }
+
+      .hero { display: block; }
+      .safe-badge { display: inline-block; margin-top: 12px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .verify { grid-template-columns: 1fr; }
+      .verify-results { grid-template-columns: 1fr; }
+      .method { grid-template-columns: 1fr; }
+      .toolbar input { min-width: 100%; }
+      .button { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">AI 应用实施练习项目</div>
+        <h1>外贸订单异常核查台</h1>
+        <p class="subtitle">
+          导入订单后，用固定规则检查价格、库存、账期和重复提交问题。
+          示例数据均为虚构内容，不连接真实 ERP，也不会修改任何真实订单。
+        </p>
+      </div>
+      <div class="safe-badge">仅使用虚构示例数据</div>
+    </header>
+
+    <section class="stats" aria-label="订单概况">
+      <article class="stat">
+        <div class="stat-label">当前订单</div>
+        <div class="stat-value" id="statTotal">0</div>
+      </article>
+      <article class="stat">
+        <div class="stat-label">发现异常</div>
+        <div class="stat-value" id="statIssues">0</div>
+      </article>
+      <article class="stat">
+        <div class="stat-label">高风险订单</div>
+        <div class="stat-value" id="statHigh">0</div>
+      </article>
+      <article class="stat">
+        <div class="stat-label">已人工处理</div>
+        <div class="stat-value" id="statHandled">0</div>
+      </article>
+    </section>
+
+    <section class="verify" aria-labelledby="verifyTitle">
+      <div>
+        <div class="eyebrow">内置验收</div>
+        <h2 id="verifyTitle">用固定案例检查规则，而不是只看页面能不能打开</h2>
+        <p>
+          每次点击自检，页面都会用一组单独的测试订单验证价格、库存、账期、
+          重复订单和正常订单。自检结果只证明规则按设计执行，真实业务是否认可仍需人工验证。
+        </p>
+      </div>
+      <div class="verify-side">
+        <div class="verify-summary">
+          <div class="verify-score" id="verifyScore">等待自检</div>
+          <div class="verify-caption">6 个固定场景<br>独立于当前导入数据</div>
+        </div>
+        <button class="button primary" id="runTestsButton" type="button">重新运行自检</button>
+      </div>
+      <div class="verify-results" id="verifyResults"></div>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="搜索订单号、客户或商品编码">
+        <select id="filter" aria-label="筛选订单">
+          <option value="all">全部订单</option>
+          <option value="issues">只看异常</option>
+          <option value="high">只看高风险</option>
+          <option value="pending">只看待处理</option>
+        </select>
+        <label class="button primary" for="fileInput">导入订单 CSV</label>
+        <input class="file-input" id="fileInput" type="file" accept=".csv,text/csv">
+        <button class="button" id="templateButton" type="button">下载导入模板</button>
+        <button class="button primary" id="exportButton" type="button">导出核查结果</button>
+        <button class="button" id="sampleButton" type="button">恢复示例数据</button>
+        <button class="button" id="resetButton" type="button">清空处理记录</button>
+      </div>
+      <div class="import-message" id="importMessage" role="status"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>订单 / 客户</th>
+              <th>商品 / 数量</th>
+              <th>价格核对</th>
+              <th>库存</th>
+              <th>账期</th>
+              <th>发现的问题</th>
+              <th>建议动作</th>
+              <th>状态与处理</th>
+            </tr>
+          </thead>
+          <tbody id="orderRows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="emptyState">没有符合当前筛选条件的订单。</div>
+    </section>
+
+    <section class="method">
+      <article class="method-card">
+        <h2>这个页面为什么这样设计</h2>
+        <p>
+          价格、库存和账期都涉及钱和真实业务数据，因此由明确的固定规则判断。
+          AI 适合整理客户备注、生成解释和跟进话术，但不应直接决定金额是否正确。
+        </p>
+        <div class="flow">
+          <span>固定规则检查</span><b>→</b>
+          <span>列出证据</span><b>→</b>
+          <span>人工确认</span><b>→</b>
+          <span>保存记录</span>
+        </div>
+      </article>
+
+      <article class="method-card">
+        <h2>当前版本刻意没有做的功能</h2>
+        <ul>
+          <li>没有连接真实 ERP，也没有真实客户资料。</li>
+          <li>没有调用大模型 API，避免把账号密钥放进网页。</li>
+          <li>不会自动批准订单、改价格或修改库存。</li>
+          <li>处理记录保存在当前浏览器的本地存储中。</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    // 这些订单全部是虚构的练习数据。以后替换数据时，只修改这一组内容。
+    const sampleOrders = [
+      {
+        id: "SO-1001", customer: "C001 海湾家居", sku: "A1001", qty: 120,
+        price: 8.20, standardPrice: 8.00, stock: 80, overdue: 0,
+        submitted: "2026-12-02 09:10", note: "客户希望本周发货"
+      },
+      {
+        id: "SO-1002", customer: "C002 北岸贸易", sku: "B2001", qty: 60,
+        price: 12.50, standardPrice: 12.50, stock: 200, overdue: 18,
+        submitted: "2026-12-02 09:35", note: "先确认，再安排付款"
+      },
+      {
+        id: "SO-1003", customer: "C003 星河商贸", sku: "C3002", qty: 45,
+        price: 6.90, standardPrice: 7.00, stock: 100, overdue: 0,
+        submitted: "2026-12-02 10:05", note: "老客户补货"
+      },
+      {
+        id: "SO-1004", customer: "C004 蓝港零售", sku: "", qty: 30,
+        price: 15.00, standardPrice: 15.00, stock: 80, overdue: 0,
+        submitted: "2026-12-02 10:40", note: "商品编码见附件，稍后补"
+      },
+      {
+        id: "SO-1005", customer: "C005 海川用品", sku: "D4001", qty: 20,
+        price: 24.00, standardPrice: 24.00, stock: 120, overdue: 0,
+        submitted: "2026-12-02 11:00", note: "常规订单"
+      },
+      {
+        id: "SO-1006", customer: "C003 星河商贸", sku: "C3002", qty: 45,
+        price: 6.90, standardPrice: 7.00, stock: 100, overdue: 0,
+        submitted: "2026-12-02 15:20", note: "与上午订单内容相同"
+      },
+      {
+        id: "SO-1007", customer: "C006 新岸进出口", sku: "E5001", qty: 150,
+        price: 4.80, standardPrice: 4.50, stock: 300, overdue: 0,
+        submitted: "2026-12-02 13:10", note: "客户要求优惠价"
+      },
+      {
+        id: "SO-1008", customer: "C007 远帆百货", sku: "F6001", qty: 75,
+        price: 9.60, standardPrice: 9.60, stock: 40, overdue: 35,
+        submitted: "2026-12-02 13:45", note: "款项月底处理"
+      },
+      {
+        id: "SO-1009", customer: "C008 恒景供应链", sku: "G7001", qty: 18,
+        price: 31.20, standardPrice: 30.00, stock: 90, overdue: 0,
+        submitted: "2026-12-02 14:20", note: "要求 12 月 5 日前发货"
+      },
+      {
+        id: "SO-1010", customer: "C009 北辰家居", sku: "H8001", qty: 55,
+        price: 18.00, standardPrice: 18.00, stock: 55, overdue: 0,
+        submitted: "2026-12-02 14:50", note: "库存刚好"
+      },
+      {
+        id: "SO-1011", customer: "C010 岸线生活", sku: "A1001", qty: 90,
+        price: 7.84, standardPrice: 8.00, stock: 80, overdue: 7,
+        submitted: "2026-12-02 15:05", note: "客户要求按上次价格"
+      },
+      {
+        id: "SO-1012", customer: "C011 汇景贸易", sku: "B2001", qty: 12,
+        price: 12.50, standardPrice: 12.50, stock: 200, overdue: 0,
+        submitted: "2026-12-02 15:30", note: "样品订单"
+      },
+      {
+        id: "SO-1013", customer: "C012 远望电商", sku: "C3002", qty: 100,
+        price: 7.35, standardPrice: 7.00, stock: 100, overdue: 0,
+        submitted: "2026-12-02 16:00", note: "报价单版本待确认"
+      },
+      {
+        id: "SO-1014", customer: "C013 恒润商贸", sku: "D4001", qty: 8,
+        price: 24.00, standardPrice: 24.00, stock: 120, overdue: 0,
+        submitted: "2026-12-02 16:15", note: "正常订单"
+      },
+      {
+        id: "SO-1015", customer: "C014 星港日用", sku: "Z9999", qty: 24,
+        price: 10.00, standardPrice: 10.00, stock: 50, overdue: 0,
+        submitted: "2026-12-02 16:40", note: "商品编码由客户提供"
+      },
+      {
+        id: "SO-1016", customer: "C015 澄海优选", sku: "E5001", qty: 45,
+        price: 4.50, standardPrice: 4.50, stock: 300, overdue: 60,
+        submitted: "2026-12-02 16:55", note: "客户承诺下周付款"
+      },
+      {
+        id: "SO-1017", customer: "C016 明海家居", sku: "F6001", qty: 25,
+        price: 9.60, standardPrice: 9.60, stock: 40, overdue: 0,
+        submitted: "2026-12-02 17:10", note: "不需要拆分出货"
+      },
+      {
+        id: "SO-1018", customer: "C017 南湾百货", sku: "G7001", qty: 70,
+        price: 30.00, standardPrice: 30.00, stock: 90, overdue: 5,
+        submitted: "2026-12-02 17:20", note: "先核对账期"
+      },
+      {
+        id: "SO-1019", customer: "C018 潮岸供应链", sku: "H8001", qty: 35,
+        price: 17.64, standardPrice: 18.00, stock: 55, overdue: 0,
+        submitted: "2026-12-02 17:35", note: "按活动价格下单"
+      },
+      {
+        id: "SO-1020", customer: "C019 远景零售", sku: "A1001", qty: 32,
+        price: 8.00, standardPrice: 8.00, stock: 80, overdue: 0,
+        submitted: "2026-12-02 17:50", note: "正常订单"
+      }
+    ];
+
+    let orders = sampleOrders.map((order) => ({ ...order }));
+    const STORAGE_KEY = "order-checker-status-v1";
+    const statuses = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    const rowsElement = document.getElementById("orderRows");
+    const emptyElement = document.getElementById("emptyState");
+    const searchElement = document.getElementById("search");
+    const filterElement = document.getElementById("filter");
+    const fileInput = document.getElementById("fileInput");
+    const importMessage = document.getElementById("importMessage");
+
+    function daysBetween(first, second) {
+      return Math.abs(new Date(second) - new Date(first)) / 86400000;
+    }
+
+    function getIssues(order, index, sourceOrders = orders) {
+      const issues = [];
+
+      if (order.sku.trim() === "") {
+        issues.push({ level: "high", label: "商品编码为空" });
+      } else if (!["A1001", "B2001", "C3002", "D4001", "E5001", "F6001", "G7001", "H8001"].includes(order.sku)) {
+        issues.push({ level: "high", label: "商品编码不存在" });
+      }
+
+      const difference = Math.abs(order.price - order.standardPrice) / order.standardPrice;
+      if (difference > 0.02) {
+        issues.push({ level: "high", label: "价格偏差超过 2%" });
+      }
+
+      if (order.qty > order.stock) {
+        issues.push({ level: "high", label: "库存数量不足" });
+      }
+
+      if (order.overdue > 0) {
+        issues.push({ level: "high", label: `账款逾期 ${order.overdue} 天` });
+      }
+
+      const duplicate = sourceOrders.slice(0, index).some((previous) =>
+        previous.customer === order.customer &&
+        previous.sku === order.sku &&
+        daysBetween(previous.submitted, order.submitted) <= 1
+      );
+
+      if (duplicate) {
+        issues.push({ level: "medium", label: "疑似重复订单" });
+      }
+
+      return issues;
+    }
+
+    const selfTestCases = [
+      {
+        name: "价格偏差",
+        expected: "价格偏差超过 2%",
+        order: {
+          id: "TEST-01", customer: "测试客户", sku: "A1001", qty: 10,
+          price: 10.40, standardPrice: 10.00, stock: 100, overdue: 0,
+          submitted: "2026-12-03 09:00", note: "价格测试"
+        }
+      },
+      {
+        name: "库存不足",
+        expected: "库存数量不足",
+        order: {
+          id: "TEST-02", customer: "测试客户", sku: "A1001", qty: 51,
+          price: 10.00, standardPrice: 10.00, stock: 50, overdue: 0,
+          submitted: "2026-12-03 09:10", note: "库存测试"
+        }
+      },
+      {
+        name: "账款逾期",
+        expected: "账款逾期 15 天",
+        order: {
+          id: "TEST-03", customer: "测试客户", sku: "B2001", qty: 20,
+          price: 12.00, standardPrice: 12.00, stock: 100, overdue: 15,
+          submitted: "2026-12-03 09:20", note: "账期测试"
+        }
+      },
+      {
+        name: "重复订单",
+        expected: "疑似重复订单",
+        previousOrder: {
+          id: "TEST-04A", customer: "同一客户", sku: "C3002", qty: 20,
+          price: 7.00, standardPrice: 7.00, stock: 100, overdue: 0,
+          submitted: "2026-12-03 08:00", note: "原始订单"
+        },
+        order: {
+          id: "TEST-04B", customer: "同一客户", sku: "C3002", qty: 20,
+          price: 7.00, standardPrice: 7.00, stock: 100, overdue: 0,
+          submitted: "2026-12-03 10:00", note: "重复提交"
+        }
+      },
+      {
+        name: "商品编码为空",
+        expected: "商品编码为空",
+        order: {
+          id: "TEST-05", customer: "测试客户", sku: "", qty: 20,
+          price: 15.00, standardPrice: 15.00, stock: 100, overdue: 0,
+          submitted: "2026-12-03 09:30", note: "缺少编码"
+        }
+      },
+      {
+        name: "正常订单",
+        expected: null,
+        order: {
+          id: "TEST-06", customer: "正常客户", sku: "D4001", qty: 30,
+          price: 24.00, standardPrice: 24.00, stock: 100, overdue: 0,
+          submitted: "2026-12-03 09:40", note: "所有项目正常"
+        }
+      }
+    ];
+
+    function runSelfTests() {
+      const results = selfTestCases.map((testCase) => {
+        const sourceOrders = testCase.previousOrder
+          ? [testCase.previousOrder, testCase.order]
+          : [testCase.order];
+        const issues = getIssues(testCase.order, sourceOrders.length - 1, sourceOrders);
+        const issueLabels = issues.map((issue) => issue.label);
+        const passed = testCase.expected === null
+          ? issues.length === 0
+          : issueLabels.includes(testCase.expected);
+
+        return {
+          name: testCase.name,
+          passed,
+          detail: testCase.expected === null
+            ? (passed ? "没有产生误报" : `不应报警，实际：${issueLabels.join("、")}`)
+            : (passed ? `正确识别：${testCase.expected}` : `未识别：${testCase.expected}`)
+        };
+      });
+
+      const passedCount = results.filter((result) => result.passed).length;
+      const scoreElement = document.getElementById("verifyScore");
+      scoreElement.textContent = `${passedCount} / ${results.length} 通过`;
+      scoreElement.style.color = passedCount === results.length ? "var(--success)" : "var(--danger)";
+
+      document.getElementById("verifyResults").innerHTML = results.map((result) => `
+        <div class="test-result ${result.passed ? "" : "fail"}">
+          <span class="test-mark">${result.passed ? "✓" : "×"}</span>
+          <span>
+            <span class="test-name">${escapeHtml(result.name)}</span><br>
+            <span class="test-detail">${escapeHtml(result.detail)}</span>
+          </span>
+        </div>
+      `).join("");
+    }
+
+    function getSuggestion(order, issues) {
+      if (issues.length === 0) {
+        return "各项检查通过，可继续正常处理。";
+      }
+
+      const labels = issues.map((issue) => issue.label);
+      const suggestions = [];
+
+      if (labels.includes("商品编码为空") || labels.includes("商品编码不存在")) {
+        suggestions.push("先向业务员补齐或确认商品编码");
+      }
+      if (labels.includes("价格偏差超过 2%")) {
+        suggestions.push("核对客户报价和最新价目表");
+      }
+      if (labels.includes("库存数量不足")) {
+        suggestions.push("确认可供库存或拆分交期");
+      }
+      if (labels.some((label) => label.startsWith("账款逾期"))) {
+        suggestions.push("先与财务确认回款安排");
+      }
+      if (labels.includes("疑似重复订单")) {
+        suggestions.push("与客户确认是否重复提交");
+      }
+
+      return suggestions.join("；") + "。";
+    }
+
+    function getStatus(orderId, hasIssues) {
+      if (!hasIssues) {
+        return { key: "cleared", label: "检查通过" };
+      }
+
+      const saved = statuses[orderId];
+      if (saved === "confirmed") {
+        return { key: "confirmed", label: "异常已确认" };
+      }
+      if (saved === "cleared") {
+        return { key: "cleared", label: "人工确认正常" };
+      }
+      return { key: "pending", label: "待处理" };
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function actionButtons(order, hasIssues) {
+      if (!hasIssues) {
+        return '<span class="cell-sub">无需人工处理</span>';
+      }
+
+      return `
+        <div class="actions">
+          <button class="mini-button confirm" type="button" data-action="confirm" data-id="${escapeHtml(order.id)}">
+            确认异常
+          </button>
+          <button class="mini-button clear" type="button" data-action="clear" data-id="${escapeHtml(order.id)}">
+            标记正常
+          </button>
+        </div>
+      `;
+    }
+
+    function render() {
+      const query = searchElement.value.trim().toLowerCase();
+      const filter = filterElement.value;
+      let totalIssues = 0;
+      let totalHigh = 0;
+      let handled = 0;
+      const visibleRows = [];
+
+      orders.forEach((order, index) => {
+        const issues = getIssues(order, index);
+        const hasIssues = issues.length > 0;
+        const highRisk = issues.some((issue) => issue.level === "high");
+        const status = getStatus(order.id, hasIssues);
+
+        if (hasIssues) totalIssues += 1;
+        if (highRisk) totalHigh += 1;
+        if (hasIssues && status.key !== "pending") handled += 1;
+
+        const searchText = `${order.id} ${order.customer} ${order.sku}`.toLowerCase();
+        const matchesSearch = searchText.includes(query);
+        const matchesFilter =
+          filter === "all" ||
+          (filter === "issues" && hasIssues) ||
+          (filter === "high" && highRisk) ||
+          (filter === "pending" && hasIssues && status.key === "pending");
+
+        if (matchesSearch && matchesFilter) {
+          visibleRows.push({ order, issues, hasIssues, highRisk, status });
+        }
+      });
+
+      document.getElementById("statTotal").textContent = orders.length;
+      document.getElementById("statIssues").textContent = totalIssues;
+      document.getElementById("statHigh").textContent = totalHigh;
+      document.getElementById("statHandled").textContent = handled;
+
+      rowsElement.innerHTML = visibleRows.map(({ order, issues, hasIssues, highRisk, status }) => {
+        const priceDifference = Math.abs(order.price - order.standardPrice) / order.standardPrice;
+        const tags = issues.length
+          ? issues.map((issue) => `<span class="tag ${issue.level}">${escapeHtml(issue.label)}</span>`).join("")
+          : '<span class="tag ok">未发现异常</span>';
+
+        return `
+          <tr class="${highRisk ? "row-danger" : ""}">
+            <td>
+              <div class="cell-main">${escapeHtml(order.id)}</div>
+              <div class="cell-sub">${escapeHtml(order.customer)}<br>${escapeHtml(order.submitted)}</div>
+            </td>
+            <td>
+              <div class="cell-main">${escapeHtml(order.sku || "未填写")}</div>
+              <div class="cell-sub">数量 ${order.qty}，备注：${escapeHtml(order.note)}</div>
+            </td>
+            <td>
+              <div class="money ${priceDifference > 0.02 ? "bad-price" : ""}">
+                成交 ¥${order.price.toFixed(2)}
+              </div>
+              <div class="cell-sub">标准 ¥${order.standardPrice.toFixed(2)}</div>
+            </td>
+            <td>
+              <div class="${order.qty > order.stock ? "bad-stock" : ""}">现有 ${order.stock}</div>
+              <div class="cell-sub">需求 ${order.qty}</div>
+            </td>
+            <td>
+              <div class="${order.overdue > 0 ? "bad-price" : ""}">
+                ${order.overdue > 0 ? `逾期 ${order.overdue} 天` : "正常"}
+              </div>
+            </td>
+            <td><div class="tags">${tags}</div></td>
+            <td><div class="suggestion">${escapeHtml(getSuggestion(order, issues))}</div></td>
+            <td>
+              <span class="status ${status.key}">${status.label}</span>
+              <div style="height: 8px"></div>
+              ${actionButtons(order, hasIssues)}
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      emptyElement.style.display = visibleRows.length ? "none" : "block";
+    }
+
+    function saveStatus(orderId, action) {
+      if (action === "confirm") {
+        statuses[orderId] = "confirmed";
+      } else {
+        statuses[orderId] = "cleared";
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(statuses));
+      render();
+    }
+
+    function csvCell(value) {
+      return `"${String(value).replaceAll('"', '""')}"`;
+    }
+
+    function downloadCsv(filename, rows) {
+      const csv = "\ufeff" + rows.map((row) => row.map(csvCell).join(",")).join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    function exportResults() {
+      const header = [
+        "订单号", "客户", "商品编码", "数量", "成交单价", "标准单价",
+        "库存", "逾期天数", "提交时间", "异常问题", "建议动作", "处理状态"
+      ];
+
+      const lines = orders.map((order, index) => {
+        const issues = getIssues(order, index);
+        const status = getStatus(order.id, issues.length > 0);
+        return [
+          order.id,
+          order.customer,
+          order.sku || "未填写",
+          order.qty,
+          order.price.toFixed(2),
+          order.standardPrice.toFixed(2),
+          order.stock,
+          order.overdue,
+          order.submitted,
+          issues.map((issue) => issue.label).join("；") || "未发现异常",
+          getSuggestion(order, issues),
+          status.label
+        ].map(csvCell).join(",");
+      });
+
+      downloadCsv("订单异常核查结果.csv", [
+        header,
+        ...orders.map((order, index) => {
+          const issues = getIssues(order, index);
+          const status = getStatus(order.id, issues.length > 0);
+          return [
+            order.id,
+            order.customer,
+            order.sku || "未填写",
+            order.qty,
+            order.price.toFixed(2),
+            order.standardPrice.toFixed(2),
+            order.stock,
+            order.overdue,
+            order.submitted,
+            issues.map((issue) => issue.label).join("；") || "未发现异常",
+            getSuggestion(order, issues),
+            status.label
+          ];
+        })
+      ]);
+    }
+
+    function downloadTemplate() {
+      downloadCsv("订单导入模板.csv", [
+        ["订单号", "客户", "商品编码", "数量", "成交单价", "标准单价", "当前库存", "应收逾期天数", "提交时间", "备注"],
+        ["SO-DEMO-001", "C001 示例客户", "A1001", 80, 8.00, 8.00, 200, 0, "2026-12-03 10:00", "正常订单示例"],
+        ["SO-DEMO-002", "C002 示例客户", "B2001", 120, 13.00, 12.50, 60, 15, "2026-12-03 10:30", "价格、库存和账期均有异常"]
+      ]);
+      showImportMessage("模板已下载。请用 Excel 或 WPS 打开填写，保存时选择 CSV 格式。", "success");
+    }
+
+    function parseCsv(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+      const cleanText = text.replace(/^\ufeff/, "");
+
+      for (let index = 0; index < cleanText.length; index += 1) {
+        const character = cleanText[index];
+
+        if (character === '"') {
+          if (inQuotes && cleanText[index + 1] === '"') {
+            field += '"';
+            index += 1;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (character === "," && !inQuotes) {
+          row.push(field);
+          field = "";
+        } else if ((character === "\n" || character === "\r") && !inQuotes) {
+          if (character === "\r" && cleanText[index + 1] === "\n") {
+            index += 1;
+          }
+          row.push(field);
+          if (row.some((cell) => cell.trim() !== "")) rows.push(row);
+          row = [];
+          field = "";
+        } else {
+          field += character;
+        }
+      }
+
+      row.push(field);
+      if (row.some((cell) => cell.trim() !== "")) rows.push(row);
+      return rows;
+    }
+
+    function showImportMessage(message, type) {
+      importMessage.className = `import-message ${type}`;
+      importMessage.textContent = message;
+    }
+
+    function clearProcessingRecords() {
+      Object.keys(statuses).forEach((key) => delete statuses[key]);
+      localStorage.removeItem(STORAGE_KEY);
+    }
+
+    async function importCsv(file) {
+      const buffer = await file.arrayBuffer();
+      let text = "";
+
+      try {
+        text = new TextDecoder("utf-8", { fatal: true }).decode(buffer);
+      } catch {
+        text = new TextDecoder("gb18030").decode(buffer);
+      }
+
+      const rows = parseCsv(text);
+      if (rows.length < 2) {
+        showImportMessage("文件里没有可读取的订单。请先下载导入模板，再按模板填写。", "error");
+        return;
+      }
+
+      const expectedHeaders = [
+        "订单号", "客户", "商品编码", "数量", "成交单价", "标准单价",
+        "当前库存", "应收逾期天数", "提交时间", "备注"
+      ];
+      const headers = rows[0].map((header) => header.trim());
+      const missingHeaders = expectedHeaders.filter((header) => !headers.includes(header));
+
+      if (missingHeaders.length > 0) {
+        showImportMessage(`缺少列：${missingHeaders.join("、")}。请下载导入模板后按原表头填写。`, "error");
+        return;
+      }
+
+      const headerIndexes = Object.fromEntries(
+        expectedHeaders.map((header) => [header, headers.indexOf(header)])
+      );
+      const importedOrders = [];
+      const errors = [];
+
+      rows.slice(1).forEach((row, rowIndex) => {
+        const sourceRowNumber = rowIndex + 2;
+        const value = (header) => (row[headerIndexes[header]] || "").trim();
+        const qty = Number(value("数量"));
+        const price = Number(value("成交单价"));
+        const standardPrice = Number(value("标准单价"));
+        const stock = Number(value("当前库存"));
+        const overdue = Number(value("应收逾期天数"));
+
+        if (!value("订单号") || !value("客户") || !value("提交时间")) {
+          errors.push(`第 ${sourceRowNumber} 行：订单号、客户、提交时间不能为空`);
+          return;
+        }
+
+        if (
+          !Number.isFinite(qty) || !Number.isFinite(price) ||
+          !Number.isFinite(standardPrice) || !Number.isFinite(stock) ||
+          !Number.isFinite(overdue) || standardPrice <= 0
+        ) {
+          errors.push(`第 ${sourceRowNumber} 行：数量、价格、库存或逾期天数不是有效数字`);
+          return;
+        }
+
+        importedOrders.push({
+          id: value("订单号"),
+          customer: value("客户"),
+          sku: value("商品编码"),
+          qty,
+          price,
+          standardPrice,
+          stock,
+          overdue,
+          submitted: value("提交时间"),
+          note: value("备注")
+        });
+      });
+
+      if (importedOrders.length === 0) {
+        showImportMessage(`没有导入有效订单。${errors.join("；")}`, "error");
+        return;
+      }
+
+      orders = importedOrders;
+      clearProcessingRecords();
+      searchElement.value = "";
+      filterElement.value = "all";
+      render();
+
+      const errorText = errors.length ? `；另有 ${errors.length} 行未导入：${errors.join("；")}` : "";
+      showImportMessage(`已导入 ${importedOrders.length} 条订单${errorText}`, errors.length ? "error" : "success");
+    }
+
+    rowsElement.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-action]");
+      if (!button) return;
+      saveStatus(button.dataset.id, button.dataset.action);
+    });
+
+    searchElement.addEventListener("input", render);
+    filterElement.addEventListener("change", render);
+    fileInput.addEventListener("change", async () => {
+      const file = fileInput.files[0];
+      if (!file) return;
+      try {
+        await importCsv(file);
+      } catch {
+        showImportMessage("文件读取失败。请确认文件是 CSV 格式，并重新下载模板填写。", "error");
+      } finally {
+        fileInput.value = "";
+      }
+    });
+    document.getElementById("templateButton").addEventListener("click", downloadTemplate);
+    document.getElementById("exportButton").addEventListener("click", exportResults);
+    document.getElementById("sampleButton").addEventListener("click", () => {
+      if (!window.confirm("恢复示例数据会取消当前导入的订单，确定继续吗？")) return;
+      orders = sampleOrders.map((order) => ({ ...order }));
+      clearProcessingRecords();
+      searchElement.value = "";
+      filterElement.value = "all";
+      render();
+      showImportMessage("已恢复为 20 条内置示例订单。", "success");
+    });
+    document.getElementById("resetButton").addEventListener("click", () => {
+      if (!window.confirm("确定清空所有人工处理记录吗？示例订单不会被删除。")) return;
+      clearProcessingRecords();
+      render();
+      showImportMessage("人工处理记录已清空。", "success");
+    });
+    document.getElementById("runTestsButton").addEventListener("click", runSelfTests);
+
+    render();
+    runSelfTests();
+  </script>
+</body>
+</html>
