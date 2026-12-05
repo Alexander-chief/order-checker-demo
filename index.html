@@ -347,6 +347,71 @@
       line-height: 1.5;
     }
 
+    .product-cell {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      min-width: 220px;
+    }
+
+    .thumb-slot { flex: none; }
+    .thumb-slot > .thumb-missing { display: none; }
+    .thumb-slot.no-image > .thumb-button { display: none; }
+    .thumb-slot.no-image > .thumb-missing { display: grid; }
+
+    .thumb-button {
+      position: relative;
+      flex: none;
+      width: 64px;
+      height: 64px;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid #cedbe2;
+      border-radius: 10px;
+      background: #f4f8f9;
+    }
+
+    .thumb-button img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .image-count {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      padding: 2px 5px;
+      border-radius: 5px;
+      color: white;
+      background: rgba(12, 25, 33, .78);
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .thumb-missing {
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      border: 1px dashed #b9c8d1;
+      border-radius: 10px;
+      color: #81919d;
+      background: #f7fafb;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .product-copy { min-width: 0; }
+    .spec-line {
+      margin-top: 5px;
+      color: #344955;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
     .money { white-space: nowrap; }
     .bad-price { color: var(--danger); font-weight: 800; }
     .bad-stock { color: var(--danger); font-weight: 800; }
@@ -478,6 +543,235 @@
 
     .flow b { color: #a1b0ba; }
 
+    .image-dialog {
+      width: min(760px, calc(100% - 32px));
+      padding: 0;
+      border: 0;
+      border-radius: 18px;
+      background: #ffffff;
+      box-shadow: 0 24px 80px rgba(12, 30, 40, .3);
+    }
+
+    .image-dialog::backdrop {
+      background: rgba(12, 24, 31, .62);
+      backdrop-filter: blur(3px);
+    }
+
+    .dialog-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dialog-title {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .dialog-close {
+      width: 34px;
+      height: 34px;
+      border: 1px solid #cad6df;
+      border-radius: 9px;
+      background: white;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .dialog-image {
+      width: 100%;
+      max-height: 68vh;
+      display: block;
+      object-fit: contain;
+      background: #eef4f5;
+    }
+
+    .dialog-stage {
+      position: relative;
+      min-height: 300px;
+      display: grid;
+      place-items: center;
+      background: #eef4f5;
+    }
+
+    .dialog-missing {
+      display: none;
+      min-height: 300px;
+      place-items: center;
+      color: var(--danger);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .dialog-stage.image-missing .dialog-image { display: none; }
+    .dialog-stage.image-missing .dialog-missing { display: grid; }
+
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      z-index: 2;
+      width: 42px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .36);
+      border-radius: 12px;
+      color: white;
+      background: rgba(10, 27, 36, .62);
+      font-size: 32px;
+      line-height: 1;
+      transform: translateY(-50%);
+      backdrop-filter: blur(3px);
+    }
+
+    .gallery-nav:hover { background: rgba(10, 27, 36, .82); }
+    .gallery-nav:disabled { opacity: .28; cursor: default; }
+    .gallery-nav.previous { left: 14px; }
+    .gallery-nav.next { right: 14px; }
+
+    .dialog-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      padding: 10px 16px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .dialog-meta strong { color: var(--ink); }
+
+    .gallery-thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 16px 0;
+    }
+
+    .gallery-thumb {
+      flex: none;
+      width: 62px;
+      height: 48px;
+      padding: 0;
+      overflow: hidden;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      background: #edf3f5;
+    }
+
+    .gallery-thumb.active { border-color: var(--brand); }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .audit-dialog {
+      width: min(680px, calc(100% - 32px));
+      max-height: min(760px, calc(100% - 32px));
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 24px 80px rgba(12, 30, 40, .3);
+    }
+
+    .audit-dialog::backdrop {
+      background: rgba(12, 24, 31, .62);
+      backdrop-filter: blur(3px);
+    }
+
+    .audit-body {
+      max-height: calc(100vh - 150px);
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .audit-summary {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #f7fafb;
+      line-height: 1.6;
+    }
+
+    .audit-summary strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 18px;
+    }
+
+    .audit-summary.success {
+      color: var(--success);
+      border-color: #b7dfc8;
+      background: var(--success-soft);
+    }
+
+    .audit-summary.error {
+      color: var(--danger);
+      border-color: #f1b9b4;
+      background: var(--danger-soft);
+    }
+
+    .audit-summary.pending {
+      color: var(--brand);
+      border-color: #b9ddd7;
+      background: var(--brand-soft);
+    }
+
+    .audit-list {
+      display: grid;
+      gap: 8px;
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .audit-item {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+    }
+
+    .audit-mark {
+      flex: none;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: var(--success);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .audit-item.missing {
+      border-color: #f1b9b4;
+      background: var(--danger-soft);
+    }
+
+    .audit-item.missing .audit-mark { background: var(--danger); }
+    .audit-item strong { display: block; word-break: break-all; font-size: 13px; }
+    .audit-item small { color: var(--muted); font-size: 11px; }
+
+    .dialog-note {
+      padding: 12px 16px 16px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
     @media (max-width: 760px) {
       .shell {
         width: min(100% - 20px, 1440px);
@@ -502,8 +796,9 @@
         <div class="eyebrow">AI 应用实施练习项目</div>
         <h1>外贸订单异常核查台</h1>
         <p class="subtitle">
-          导入订单后，用固定规则检查价格、库存、账期和重复提交问题。
-          示例数据均为虚构内容，不连接真实 ERP，也不会修改任何真实订单。
+          导入订单后，用固定规则检查价格、库存、账期、规格和重复提交问题，
+          并显示对应的示例鞋款图。示例数据均为虚构内容，不连接真实 ERP，
+          也不会修改任何真实订单。
         </p>
       </div>
       <div class="safe-badge">仅使用虚构示例数据</div>
@@ -540,7 +835,7 @@
       <div class="verify-side">
         <div class="verify-summary">
           <div class="verify-score" id="verifyScore">等待自检</div>
-          <div class="verify-caption">6 个固定场景<br>独立于当前导入数据</div>
+          <div class="verify-caption">9 个固定场景<br>独立于当前导入数据</div>
         </div>
         <button class="button primary" id="runTestsButton" type="button">重新运行自检</button>
       </div>
@@ -559,6 +854,9 @@
         <label class="button primary" for="fileInput">导入订单 CSV</label>
         <input class="file-input" id="fileInput" type="file" accept=".csv,text/csv">
         <button class="button" id="templateButton" type="button">下载导入模板</button>
+        <label class="button" for="imageFolderInput">导入款式图</label>
+        <input class="file-input" id="imageFolderInput" type="file" accept="image/*" multiple webkitdirectory>
+        <button class="button" id="missingImagesButton" type="button">检查缺失图片</button>
         <button class="button primary" id="exportButton" type="button">导出核查结果</button>
         <button class="button" id="sampleButton" type="button">恢复示例数据</button>
         <button class="button" id="resetButton" type="button">清空处理记录</button>
@@ -570,7 +868,7 @@
           <thead>
             <tr>
               <th>订单 / 客户</th>
-              <th>商品 / 数量</th>
+              <th>款式 / 规格</th>
               <th>价格核对</th>
               <th>库存</th>
               <th>账期</th>
@@ -590,6 +888,7 @@
         <h2>这个页面为什么这样设计</h2>
         <p>
           价格、库存和账期都涉及钱和真实业务数据，因此由明确的固定规则判断。
+          规格保留为业务原文，系统不会擅自猜测“大码”等行业简称的含义。
           AI 适合整理客户备注、生成解释和跟进话术，但不应直接决定金额是否正确。
         </p>
         <div class="flow">
@@ -606,11 +905,48 @@
           <li>没有连接真实 ERP，也没有真实客户资料。</li>
           <li>没有调用大模型 API，避免把账号密钥放进网页。</li>
           <li>不会自动批准订单、改价格或修改库存。</li>
+          <li>同一规格最多显示 6 张图，CSV 中用竖线 | 分隔文件名。</li>
           <li>处理记录保存在当前浏览器的本地存储中。</li>
         </ul>
       </article>
     </section>
   </main>
+
+  <dialog class="image-dialog" id="imageDialog">
+    <div class="dialog-head">
+      <div class="dialog-title" id="dialogTitle">款式图</div>
+      <button class="dialog-close" id="dialogClose" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="dialog-stage" id="dialogStage">
+      <button class="gallery-nav previous" id="dialogPrev" type="button" aria-label="查看上一张">‹</button>
+      <img class="dialog-image" id="dialogImage" alt="款式大图">
+      <div class="dialog-missing" id="dialogMissing">当前图片文件缺失</div>
+      <button class="gallery-nav next" id="dialogNext" type="button" aria-label="查看下一张">›</button>
+    </div>
+    <div class="dialog-meta">
+      <span id="dialogCounter">1 / 1</span>
+      <strong id="dialogFileName"></strong>
+    </div>
+    <div class="gallery-thumbs" id="dialogThumbs"></div>
+    <div class="dialog-note">
+      当前为虚构款式示例图。左右按钮、键盘方向键或下方缩略图都可以切换图片。
+      单个规格最多显示 6 张。
+    </div>
+  </dialog>
+
+  <dialog class="audit-dialog" id="imageAuditDialog">
+    <div class="dialog-head">
+      <div class="dialog-title">款式图检查结果</div>
+      <button class="dialog-close" id="imageAuditClose" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="audit-body">
+      <div class="audit-summary pending" id="imageAuditSummary">
+        <strong>正在检查</strong>
+        正在读取当前订单引用的款式图……
+      </div>
+      <ul class="audit-list" id="imageAuditList"></ul>
+    </div>
+  </dialog>
 
   <script>
     // 这些订单全部是虚构的练习数据。以后替换数据时，只修改这一组内容。
@@ -717,7 +1053,40 @@
       }
     ];
 
+    const sampleProductInfo = {
+      A1001: { images: ["SH-001_black.svg"], specs: ["黑色 / 36码", "黑色 / 37码", "黑色 / 38码"] },
+      B2001: { images: ["SH-002_beige.svg"], specs: ["米白 / 39码", "米白 / 40码"] },
+      C3002: {
+        images: ["SH-003_brown.svg", "SH-003_brown_detail.svg", "SH-003_brown_sole.svg"],
+        specs: ["棕色 / 41码", "棕色 / 42码"]
+      },
+      D4001: { images: ["SH-001_black.svg"], specs: ["黑色 / 43码", "黑色 / 44码"] },
+      E5001: { images: ["SH-002_beige.svg"], specs: ["米白 / 36码", "米白 / 37码"] },
+      F6001: {
+        images: ["SH-003_brown.svg", "SH-003_brown_detail.svg", "SH-003_brown_sole.svg"],
+        specs: ["棕色 / 38码", "棕色 / 39码"]
+      },
+      G7001: { images: ["SH-001_black.svg"], specs: ["黑色 / 40码", "黑色 / 41码"] },
+      H8001: { images: ["SH-002_beige.svg"], specs: ["米白 / 42码", "米白 / 43码"] }
+    };
+
+    sampleOrders.forEach((order, index) => {
+      const productInfo = sampleProductInfo[order.sku];
+      order.image = productInfo ? productInfo.images.join("|") : "";
+      order.spec = productInfo ? productInfo.specs[index % productInfo.specs.length] : "标准款";
+    });
+    sampleOrders.find((order) => order.id === "SO-1006").spec =
+      sampleOrders.find((order) => order.id === "SO-1003").spec;
+
     let orders = sampleOrders.map((order) => ({ ...order }));
+    const builtInImageSources = {
+      'SH-001_black.svg': 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ium7keiJsui/kOWKqOmei+ekuuS+i+WbviI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2U5ZjVmMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjZmRmZTQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InVwcGVyIiB4MT0iMCIgeTE9IjAiIHgyPSIwLjgiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjM2E0ODUzIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEwMTgyMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic29sZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzdkMGQ1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ic2hhZG93IiB4PSItMzAlIiB5PSItMzAlIiB3aWR0aD0iMTYwJSIgaGVpZ2h0PSIxNjAlIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTkiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSI2NzUiIGN5PSIxMDUiIHI9IjkyIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMzIiLz4KICA8Y2lyY2xlIGN4PSIxMTAiIGN5PSI1MDUiIHI9IjEzMCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iLjIyIi8+CiAgPGVsbGlwc2UgY3g9IjQxMiIgY3k9IjQ2NSIgcng9IjI3MCIgcnk9IjU1IiBmaWxsPSIjMzE0MzRjIiBvcGFjaXR5PSIuMjQiIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+CiAgPHBhdGggZD0iTTE0MyAzNTNjNDItNjcgMTA1LTExMiAxNzUtMTM5IDQ1LTE3IDc4LTUgMTEzIDMzbDc0IDgxYzI1IDI4IDU2IDM5IDEwMCA0OCA0NyAxMCA3OCAyOCA3NSA1Ny0zIDMwLTQ4IDQ3LTEzMiA0OUgyNTZjLTY3IDAtMTEyLTIyLTEyNi02Mi05LTI3LTQtNDggMTMtNjdaIiBmaWxsPSJ1cmwoI3VwcGVyKSIvPgogIDxwYXRoIGQ9Ik0xMzkgMzg5YzIzIDY0IDg0IDkxIDE5NiA5MWgyOTVjNjMgMCAxMDItMTEgMTI0LTMwIDggMTUgNCAzMi0xNCA0Ny0zMCAyNi05MiAzOS0xODUgNDBIMjc1Yy05OSAwLTE1OC0yNS0xNzEtNzUtNy0yNi0xLTUxIDM1LTczWiIgZmlsbD0idXJsKCNzb2xlKSIvPgogIDxwYXRoIGQ9Ik0yMzAgNDYyYzc4IDE0IDI3OSAxNiA0ODQgMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTE5ZGE0IiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjciLz4KICA8cGF0aCBkPSJNMjgyIDIzNWM0MiAzNSA3NiA4MiAxMDEgMTQyIiBmaWxsPSJub25lIiBzdHJva2U9IiM3MTgwOGEiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTMxNyAyMTFjMzQgMzUgNTkgNzYgNzMgMTIyIiBmaWxsPSJub25lIiBzdHJva2U9IiM3MTgwOGEiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTM1MCAxOTFjMjYgMjcgNDYgNTggNTggOTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzcxODA4YSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMjA1IDMyNmM5MSAxOSAxNzkgMTAgMjY5LTM3IiBmaWxsPSJub25lIiBzdHJva2U9IiNkOWU0ZTgiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNjgiLz4KICA8cGF0aCBkPSJNMzc3IDI3NmMzNCAxOSA3NSAzMCAxMTggMzVNMzkzIDI5OWMzMyAxNiA2OCAyNSAxMDUgMjhNNDA3IDMyMWMyOSAxMyA1OSAyMCA5MSAyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZThlZGYwIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik00ODkgMTc5YzMxIDUgNjEgMjAgODkgNDciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzcxODA4YSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==',
+      'SH-002_beige.svg': 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Iuexs+eZveS5kOemj+mei+ekuuS+i+WbviI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnMiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmN2VmZTIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZGRjZGI3Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ1cHBlcjIiIHgxPSIwIiB5MT0iMCIgeDI9IjAuOCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmNWVhZDgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzlhYzgyIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJzb2xlMiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4ZDYzM2UiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjM0MzI5Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ic2hhZG93MiIgeD0iLTMwJSIgeT0iLTMwJSIgd2lkdGg9IjE2MCUiIGhlaWdodD0iMTYwJSI+CiAgICAgIDxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjIwIi8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InVybCgjYmcyKSIvPgogIDxwYXRoIGQ9Ik0wIDQ3OGMxNjYtNjMgMjU5LTY1IDQwNS0yNCAxNTIgNDMgMjYzIDMyIDM5NS0yOHYxNzRIMFoiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9Ii4yMiIvPgogIDxjaXJjbGUgY3g9IjExOSIgY3k9IjExMCIgcj0iODIiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9Ii4zIi8+CiAgPGVsbGlwc2UgY3g9IjQwNSIgY3k9IjQ1OSIgcng9IjI3MCIgcnk9IjUzIiBmaWxsPSIjNmU0ZDMyIiBvcGFjaXR5PSIuMiIgZmlsdGVyPSJ1cmwoI3NoYWRvdzIpIi8+CiAgPHBhdGggZD0iTTE0MSAzNDljNDctODQgMTQ4LTEzOSAyNDQtMTMwIDUzIDUgOTAgMzQgMTMwIDgybDY3IDgwYzI1IDMwIDYwIDQ0IDEwMyA1MSAyMiAzIDM1IDIwIDMwIDM5LTYgMjUtMzcgNDAtOTEgNDJIMjYwYy02OSAwLTExMi0yMi0xMzAtNjUtMTMtMzEtOC02MiAxMS05OVoiIGZpbGw9InVybCgjdXBwZXIyKSIvPgogIDxwYXRoIGQ9Ik0xMzIgNDE0YzQ4IDQ5IDExMSA2NyAyMDUgNjdoMzQ4YzU0IDAgODYtMTAgMTAzLTI3LTMgMzYtMzAgNTYtODQgNjQtMzkgNi0xMTcgOS0yMzMgOUgyODZjLTEwNSAwLTE2Ni0yNi0xODEtNzYtNS0xNyA0LTI5IDI3LTM3WiIgZmlsbD0idXJsKCNzb2xlMikiLz4KICA8cGF0aCBkPSJNMjIyIDM0OWM4Ny01MyAxODUtNjEgMjg2LTI2IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZDhiNjAiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTI0NCAyOTdjNzAtNjAgMTU2LTc4IDI0NS00OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmNWU1IiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjgiLz4KICA8cGF0aCBkPSJNMzM5IDMyMmMzNCA3IDcwIDcgMTA3IDBNMzY5IDM0NGMyNiA0IDUyIDMgNzgtMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTk4MzU5IiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik01MTggMjcwYzMxIDUgNjEgMjAgODYgNDMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2FjODk2MSIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==',
+      'SH-003_brown.svg': 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuajleiJsuefremdtOekuuS+i+WbviI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnMyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmNGVjZTQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZDZjNmJiIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ1cHBlcjMiIHgxPSIwIiB5MT0iMCIgeDI9IjAuOCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5ZjYxMzYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNWQzMjFjIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJzb2xlMyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzMjI0MWQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTcxMTBlIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ic2hhZG93MyIgeD0iLTMwJSIgeT0iLTMwJSIgd2lkdGg9IjE2MCUiIGhlaWdodD0iMTYwJSI+CiAgICAgIDxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjIwIi8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InVybCgjYmczKSIvPgogIDxjaXJjbGUgY3g9IjY4MCIgY3k9IjkyIiByPSIxMTAiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9Ii4yOCIvPgogIDxwYXRoIGQ9Ik0wIDUyMWMxOTgtNDAgMzg2LTM1IDgwMCAxMnY2N0gwWiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iLjIyIi8+CiAgPGVsbGlwc2UgY3g9IjQwNSIgY3k9IjQ2OSIgcng9IjI0NiIgcnk9IjUyIiBmaWxsPSIjNGQyYTE5IiBvcGFjaXR5PSIuMjIiIGZpbHRlcj0idXJsKCNzaGFkb3czKSIvPgogIDxwYXRoIGQ9Ik0yMjMgMTUwYzYwLTI5IDEzMi0xNiAxNzMgMjIgMzkgMzYgNDIgOTggNzIgMTYyIDIwIDQzIDUxIDY3IDExMSA4NCA1NyAxNiA5MyAzNyA5NCA2OSAxIDI4LTMwIDQ1LTk0IDQ5SDI1NGMtNjcgMC0xMDktMjEtMTI0LTYzLTE1LTQxIDUtNzUgNTgtMTAxIDU3LTI5IDc1LTYyIDY1LTExNS03LTM4LTE1LTczLTMwLTEwN1oiIGZpbGw9InVybCgjdXBwZXIzKSIvPgogIDxwYXRoIGQ9Ik0yMDkgNDU2YzUzIDM2IDExNyA1MCAxOTQgNTBoMjc2YzQyIDAgNzItNyA5MS0yMCAwIDM5LTMzIDYyLTEwMSA2OC01MCA0LTEwNSA2LTE2NiA2SDI3OGMtOTQgMC0xNDgtMjEtMTYyLTYzLTQtMTItMi0yMiA3LTMxWiIgZmlsbD0idXJsKCNzb2xlMykiLz4KICA8cGF0aCBkPSJNMjM3IDQ0NGM2NCAxNyAxMzIgMjMgMjA0IDIyIDEwNy0yIDIwNy0xNSAzMTgtNTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2QwYTc3ZiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii43NSIvPgogIDxwYXRoIGQ9Ik0yODYgMjAxYzUzLTI2IDEwOS0yMCAxNDYgMTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2QzOWI2ZCIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMzIwIDIyOWMzMS0xMyA2Ny0xMiA5OSAzIiBmaWxsPSJub25lIiBzdHJva2U9IiMzZjI0MTciIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNzUiLz4KICA8cGF0aCBkPSJNNDA3IDI5M2MxMSA1OCAzNiAxMDIgNzcgMTMzIiBmaWxsPSJub25lIiBzdHJva2U9IiNkMDkyNjIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNjgiLz4KICA8Y2lyY2xlIGN4PSI0MjAiIGN5PSIzMjAiIHI9IjgiIGZpbGw9IiNlZmQwYjMiLz4KICA8Y2lyY2xlIGN4PSI0MzkiIGN5PSIzNDgiIHI9IjgiIGZpbGw9IiNlZmQwYjMiLz4KICA8Y2lyY2xlIGN4PSI0NTkiIGN5PSIzNzciIHI9IjgiIGZpbGw9IiNlZmQwYjMiLz4KPC9zdmc+Cg==',
+      'SH-003_brown_detail.svg': 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuajleiJsuefremdtOmei+mdoue7huiKguekuuS+i+WbviI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VmZTVkYyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjZWI4YTciLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxlYXRoZXIiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYTk2YTNkIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjU4IiBzdG9wLWNvbG9yPSIjNzk0NDIyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRjMjgxNiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InNoYWRvdyIgeD0iLTMwJSIgeT0iLTMwJSIgd2lkdGg9IjE2MCUiIGhlaWdodD0iMTYwJSI+CiAgICAgIDxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjIyIi8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InVybCgjYmcpIi8+CiAgPGNpcmNsZSBjeD0iNjYwIiBjeT0iMTEwIiByPSIxMjAiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9Ii4yIi8+CiAgPGVsbGlwc2UgY3g9IjQwMCIgY3k9IjUzMCIgcng9IjI4NiIgcnk9IjQwIiBmaWxsPSIjNWEzMjFjIiBvcGFjaXR5PSIuMTgiIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+CiAgPHBhdGggZD0iTTE3MyA0MDNjLTI4LTg3LTMtMTkxIDc4LTI1MyA1NS00MiAxMTgtNjEgMTkwLTQ4IDk1IDE3IDE2NCA5MSAxNzYgMTkyIDkgNzUtMTggMTQzLTgzIDIwMkgyMzZjLTMyLTI0LTUzLTU1LTYzLTkzWiIgZmlsbD0idXJsKCNsZWF0aGVyKSIvPgogIDxwYXRoIGQ9Ik0yMjQgMzkxYzMzLTM5IDc1LTY3IDEyNS04MiA1NC0xNiA5OS05IDE0NyAyNCA0MiAyOSA3NiA2NiA5OSAxMTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NlOTU2OCIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNzIiLz4KICA8cGF0aCBkPSJNMjY0IDQwN2MzMS0zMCA2Ny01MSAxMDgtNjEgNDctMTEgODgtNiAxMjggMTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3MjQxNiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMzE5IDI2MGM0OC0zMiAxMDMtMzUgMTYwLTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RjYTU3NiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii43Ii8+CiAgPHBhdGggZD0iTTM3MyAyMTd2MTQ2TTM5NyAyMDN2MTYxTTQyMSAyMDd2MTUyIiBmaWxsPSJub25lIiBzdHJva2U9IiNkY2E1NzYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMjQ0IiBjeT0iNDI1IiByPSIxMyIgZmlsbD0iI2VmZDJiOCIvPgogIDxjaXJjbGUgY3g9IjI4NCIgY3k9IjQ0MCIgcj0iMTMiIGZpbGw9IiNlZmQyYjgiLz4KICA8Y2lyY2xlIGN4PSIzMjkiIGN5PSI0NDgiIHI9IjEzIiBmaWxsPSIjZWZkMmI4Ii8+CiAgPGNpcmNsZSBjeD0iMzc5IiBjeT0iNDQ5IiByPSIxMyIgZmlsbD0iI2VmZDJiOCIvPgogIDxjaXJjbGUgY3g9IjQzMCIgY3k9IjQ0MSIgcj0iMTMiIGZpbGw9IiNlZmQyYjgiLz4KICA8Y2lyY2xlIGN4PSI0NzciIGN5PSI0MjUiIHI9IjEzIiBmaWxsPSIjZWZkMmI4Ii8+Cjwvc3ZnPgo=',
+      'SH-003_brown_sole.svg': 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuajleiJsuefremdtOmei+W6leS/r+inhuekuuS+i+WbviI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2YyZWFlMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjZmJlYjEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNvbGUiIHgxPSIwIiB5MT0iMCIgeDI9IjAuOSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0YjM3MmMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiMyYTFjMTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTcxMDBjIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ic2hhZG93IiB4PSItMzAlIiB5PSItMzAlIiB3aWR0aD0iMTYwJSIgaGVpZ2h0PSIxNjAlIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTgiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNiZykiLz4KICA8Y2lyY2xlIGN4PSIxMzYiIGN5PSIxMDQiIHI9IjkyIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMjIiLz4KICA8ZWxsaXBzZSBjeD0iNDAyIiBjeT0iNDQ2IiByeD0iMjkyIiByeT0iNjYiIGZpbGw9IiM0ZDM0MjciIG9wYWNpdHk9Ii4yIiBmaWx0ZXI9InVybCgjc2hhZG93KSIvPgogIDxnIHRyYW5zZm9ybT0icm90YXRlKC0xMiA0MDAgMzAwKSI+CiAgICA8cGF0aCBkPSJNMjg2IDEwMmM0OC0yMCAxMDAtMTUgMTM3IDE3IDI0IDIxIDM4IDUxIDQ4IDg5bDQyIDE1OGMxMyA1MCAxNSA5MiAyIDEyNi0xMiAzMS0zOSA1MC03NyA1Mi00NiAzLTc4LTE4LTk5LTU4bC01MC05NmMtMTktMzctMzQtNjktNDctMTA1LTE3LTQ5LTE4LTk3IDQtMTMwIDEwLTE2IDIzLTI5IDQwLTUzWiIgZmlsbD0idXJsKCNzb2xlKSIvPgogICAgPHBhdGggZD0iTTMxMCAxNDZjMzAtMTEgNjItNyA4NiAxMiAxOCAxNSAyOCAzNSAzNSA2MWwzOCAxNDVjMTAgNDAgMTEgNzIgMiA5Ny03IDIwLTI2IDMyLTUyIDM0LTMwIDItNTItMTItNjYtMzlsLTQ1LTg2Yy0xNC0yNy0yNS01MS0zNS03Ny0xMi0zNi0xNC03MCAwLTk0IDktMTUgMjItMzEgMzctNTNaIiBmaWxsPSJub25lIiBzdHJva2U9IiM5Zjg5NzkiIHN0cm9rZS13aWR0aD0iNyIgb3BhY2l0eT0iLjYiLz4KICAgIDxwYXRoIGQ9Ik0zMzcgMTk0YzIxLTYgNDQtMyA1OSAxME0zNTAgMjUxYzIxLTUgNDItMSA1NyAxMU0zNjIgMzA3YzIyLTQgNDMgMSA1NyAxM00zNzQgMzYzYzIxLTIgNDEgNCA1MyAxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGM3NjY4IiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjUyIi8+CiAgPC9nPgogIDxnIHRyYW5zZm9ybT0icm90YXRlKDEyIDUxMCAzMTApIj4KICAgIDxwYXRoIGQ9Ik01MDEgMTQ4YzM1LTE1IDczLTExIDEwMSAxMyAxOCAxNSAyOCAzOCAzNSA2NWwzMSAxMTZjMTAgMzcgMTEgNjggMSA5My05IDIzLTI5IDM3LTU2IDM4LTM0IDItNTgtMTMtNzMtNDNsLTM3LTcwYy0xNC0yNy0yNS01MC0zNC03Ny0xMy0zNi0xMy03MSAzLTk1IDctMTIgMTYtMjIgMjktNDBaIiBmaWxsPSJ1cmwoI3NvbGUpIi8+CiAgICA8cGF0aCBkPSJNNTE5IDE4MmMyMi04IDQ2LTUgNjMgOSAxMyAxMSAyMSAyNiAyNiA0NWwyOCAxMDZjOCAzMCA4IDUzIDEgNzItNiAxNS0xOSAyNC0zOSAyNS0yMiAxLTM5LTktNDktMjlsLTMzLTYzYy0xMS0yMC0xOS0zOC0yNi01Ny05LTI3LTEwLTUyLTItNzAgNi0xMiAxNi0yMyAzMS0zOFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmODk3OSIgc3Ryb2tlLXdpZHRoPSI2IiBvcGFjaXR5PSIuNTgiLz4KICA8L2c+Cjwvc3ZnPgo='
+    };
+    const localImageUrls = {};
     const STORAGE_KEY = "order-checker-status-v1";
     const statuses = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     const rowsElement = document.getElementById("orderRows");
@@ -725,7 +1094,23 @@
     const searchElement = document.getElementById("search");
     const filterElement = document.getElementById("filter");
     const fileInput = document.getElementById("fileInput");
+    const imageFolderInput = document.getElementById("imageFolderInput");
     const importMessage = document.getElementById("importMessage");
+    const imageDialog = document.getElementById("imageDialog");
+    const dialogImage = document.getElementById("dialogImage");
+    const dialogTitle = document.getElementById("dialogTitle");
+    const dialogStage = document.getElementById("dialogStage");
+    const dialogPrev = document.getElementById("dialogPrev");
+    const dialogNext = document.getElementById("dialogNext");
+    const dialogCounter = document.getElementById("dialogCounter");
+    const dialogFileName = document.getElementById("dialogFileName");
+    const dialogThumbs = document.getElementById("dialogThumbs");
+    const imageAuditDialog = document.getElementById("imageAuditDialog");
+    const imageAuditSummary = document.getElementById("imageAuditSummary");
+    const imageAuditList = document.getElementById("imageAuditList");
+    const missingImagesButton = document.getElementById("missingImagesButton");
+    let galleryOrderId = "";
+    let galleryIndex = 0;
 
     function daysBetween(first, second) {
       return Math.abs(new Date(second) - new Date(first)) / 86400000;
@@ -753,9 +1138,14 @@
         issues.push({ level: "high", label: `账款逾期 ${order.overdue} 天` });
       }
 
+      if (!order.spec || order.spec.trim() === "") {
+        issues.push({ level: "medium", label: "规格未填写" });
+      }
+
       const duplicate = sourceOrders.slice(0, index).some((previous) =>
         previous.customer === order.customer &&
         previous.sku === order.sku &&
+        previous.spec === order.spec &&
         daysBetween(previous.submitted, order.submitted) <= 1
       );
 
@@ -773,7 +1163,8 @@
         order: {
           id: "TEST-01", customer: "测试客户", sku: "A1001", qty: 10,
           price: 10.40, standardPrice: 10.00, stock: 100, overdue: 0,
-          submitted: "2026-12-03 09:00", note: "价格测试"
+          submitted: "2026-12-03 09:00", spec: "黑色 / 38码", image: "",
+          note: "价格测试"
         }
       },
       {
@@ -782,7 +1173,8 @@
         order: {
           id: "TEST-02", customer: "测试客户", sku: "A1001", qty: 51,
           price: 10.00, standardPrice: 10.00, stock: 50, overdue: 0,
-          submitted: "2026-12-03 09:10", note: "库存测试"
+          submitted: "2026-12-03 09:10", spec: "黑色 / 39码", image: "",
+          note: "库存测试"
         }
       },
       {
@@ -791,7 +1183,8 @@
         order: {
           id: "TEST-03", customer: "测试客户", sku: "B2001", qty: 20,
           price: 12.00, standardPrice: 12.00, stock: 100, overdue: 15,
-          submitted: "2026-12-03 09:20", note: "账期测试"
+          submitted: "2026-12-03 09:20", spec: "米白 / 40码", image: "",
+          note: "账期测试"
         }
       },
       {
@@ -800,30 +1193,60 @@
         previousOrder: {
           id: "TEST-04A", customer: "同一客户", sku: "C3002", qty: 20,
           price: 7.00, standardPrice: 7.00, stock: 100, overdue: 0,
-          submitted: "2026-12-03 08:00", note: "原始订单"
+          submitted: "2026-12-03 08:00", spec: "棕色 / 41码", image: "",
+          note: "原始订单"
         },
         order: {
           id: "TEST-04B", customer: "同一客户", sku: "C3002", qty: 20,
           price: 7.00, standardPrice: 7.00, stock: 100, overdue: 0,
-          submitted: "2026-12-03 10:00", note: "重复提交"
+          submitted: "2026-12-03 10:00", spec: "棕色 / 41码", image: "",
+          note: "重复提交"
+        }
+      },
+      {
+        name: "不同规格不重复",
+        expected: null,
+        previousOrder: {
+          id: "TEST-05A", customer: "同款客户", sku: "C3002", qty: 20,
+          price: 7.00, standardPrice: 7.00, stock: 100, overdue: 0,
+          submitted: "2026-12-03 08:00", spec: "棕色 / 41码", image: "",
+          note: "41码订单"
+        },
+        order: {
+          id: "TEST-05B", customer: "同款客户", sku: "C3002", qty: 20,
+          price: 7.00, standardPrice: 7.00, stock: 100, overdue: 0,
+          submitted: "2026-12-03 10:00", spec: "棕色 / 42码", image: "",
+          note: "42码订单"
         }
       },
       {
         name: "商品编码为空",
         expected: "商品编码为空",
         order: {
-          id: "TEST-05", customer: "测试客户", sku: "", qty: 20,
+          id: "TEST-06", customer: "测试客户", sku: "", qty: 20,
           price: 15.00, standardPrice: 15.00, stock: 100, overdue: 0,
-          submitted: "2026-12-03 09:30", note: "缺少编码"
+          submitted: "2026-12-03 09:30", spec: "米白 / 38码", image: "",
+          note: "缺少编码"
+        }
+      },
+      {
+        name: "规格为空",
+        expected: "规格未填写",
+        order: {
+          id: "TEST-07", customer: "测试客户", sku: "D4001", qty: 20,
+          price: 15.00, standardPrice: 15.00, stock: 100, overdue: 0,
+          submitted: "2026-12-03 09:35", spec: "", image: "",
+          note: "缺少规格"
         }
       },
       {
         name: "正常订单",
         expected: null,
         order: {
-          id: "TEST-06", customer: "正常客户", sku: "D4001", qty: 30,
+          id: "TEST-08", customer: "正常客户", sku: "D4001", qty: 30,
           price: 24.00, standardPrice: 24.00, stock: 100, overdue: 0,
-          submitted: "2026-12-03 09:40", note: "所有项目正常"
+          submitted: "2026-12-03 09:40", spec: "黑色 / 43码", image: "",
+          note: "所有项目正常"
         }
       }
     ];
@@ -848,6 +1271,17 @@
         };
       });
 
+      const galleryTestNames = getOrderImageNames({
+        image: "SH-001_main.jpg|SH-001_side.jpg|SH-001_detail.jpg"
+      });
+      results.push({
+        name: "多图解析",
+        passed: galleryTestNames.length === 3,
+        detail: galleryTestNames.length === 3
+          ? "正确识别 3 张款式图"
+          : `预期 3 张，实际识别 ${galleryTestNames.length} 张`
+      });
+
       const passedCount = results.filter((result) => result.passed).length;
       const scoreElement = document.getElementById("verifyScore");
       scoreElement.textContent = `${passedCount} / ${results.length} 通过`;
@@ -862,6 +1296,115 @@
           </span>
         </div>
       `).join("");
+    }
+
+    function getOrderImageNames(order) {
+      const names = (order.image || "")
+        .split(/[|｜]/)
+        .map((name) => name.trim())
+        .filter(Boolean);
+      return [...new Set(names)].slice(0, 6);
+    }
+
+    function getImageSourceByName(imageName) {
+      if (!imageName) return "";
+      if (localImageUrls[imageName]) return localImageUrls[imageName];
+      if (localImageUrls[imageName.toLowerCase()]) return localImageUrls[imageName.toLowerCase()];
+      if (builtInImageSources[imageName]) return builtInImageSources[imageName];
+      if (builtInImageSources[imageName.toLowerCase()]) return builtInImageSources[imageName.toLowerCase()];
+      if (/^https:\/\//i.test(imageName) || imageName.startsWith("images/")) return imageName;
+      return `images/${imageName}`;
+    }
+
+    function productImageHtml(order) {
+      const imageNames = getOrderImageNames(order);
+      const source = imageNames.length ? getImageSourceByName(imageNames[0]) : "";
+      const caption = `${order.sku || "未填写商品编码"} · ${order.spec || "规格未填写"}`;
+
+      if (!source) {
+        return '<div class="thumb-missing">暂无<br>款式图</div>';
+      }
+
+      const imageCount = imageNames.length > 1
+        ? `<span class="image-count">${imageNames.length}张</span>`
+        : "";
+
+      return `
+        <div class="thumb-slot">
+          <button
+            class="thumb-button order-thumbnail"
+            type="button"
+            data-order-id="${escapeHtml(order.id)}"
+            aria-label="查看 ${escapeHtml(caption)} 大图"
+          >
+            <img
+              src="${escapeHtml(source)}"
+              alt="${escapeHtml(caption)}"
+              onerror="this.closest('.thumb-slot').classList.add('no-image')"
+            >
+            ${imageCount}
+          </button>
+          <div class="thumb-missing">暂无<br>款式图</div>
+        </div>
+      `;
+    }
+
+    function renderGallery() {
+      const order = orders.find((item) => item.id === galleryOrderId);
+      if (!order) return;
+
+      const imageNames = getOrderImageNames(order);
+      if (!imageNames.length) return;
+
+      galleryIndex = (galleryIndex + imageNames.length) % imageNames.length;
+      const imageName = imageNames[galleryIndex];
+      const source = getImageSourceByName(imageName);
+
+      dialogTitle.textContent = `${order.sku || "未填写商品编码"} · ${order.spec || "规格未填写"}`;
+      dialogCounter.textContent = `${galleryIndex + 1} / ${imageNames.length}`;
+      dialogFileName.textContent = imageName;
+      dialogPrev.disabled = imageNames.length <= 1;
+      dialogNext.disabled = imageNames.length <= 1;
+      dialogStage.classList.remove("image-missing");
+      dialogImage.style.display = "";
+      dialogImage.onload = () => dialogStage.classList.remove("image-missing");
+      dialogImage.onerror = () => dialogStage.classList.add("image-missing");
+      dialogImage.src = source;
+      dialogImage.alt = `${order.sku || "商品"} ${order.spec || ""} 第 ${galleryIndex + 1} 张款式图`;
+
+      dialogThumbs.innerHTML = imageNames.map((name, index) => {
+        const thumbSource = getImageSourceByName(name);
+        return `
+          <button
+            class="gallery-thumb ${index === galleryIndex ? "active" : ""}"
+            type="button"
+            data-gallery-index="${index}"
+            aria-label="查看第 ${index + 1} 张：${escapeHtml(name)}"
+          >
+            <img
+              src="${escapeHtml(thumbSource)}"
+              alt="${escapeHtml(name)}"
+              onerror="this.style.visibility='hidden'"
+            >
+          </button>
+        `;
+      }).join("");
+    }
+
+    function moveGallery(direction) {
+      const order = orders.find((item) => item.id === galleryOrderId);
+      if (!order || getOrderImageNames(order).length <= 1) return;
+      galleryIndex += direction;
+      renderGallery();
+    }
+
+    function openGallery(orderId) {
+      const order = orders.find((item) => item.id === orderId);
+      if (!order || getOrderImageNames(order).length === 0) return;
+      galleryOrderId = orderId;
+      galleryIndex = 0;
+      renderGallery();
+      imageDialog.showModal();
     }
 
     function getSuggestion(order, issues) {
@@ -886,6 +1429,9 @@
       }
       if (labels.includes("疑似重复订单")) {
         suggestions.push("与客户确认是否重复提交");
+      }
+      if (labels.includes("规格未填写")) {
+        suggestions.push("向业务员确认颜色和尺码等规格");
       }
 
       return suggestions.join("；") + "。";
@@ -981,8 +1527,14 @@
               <div class="cell-sub">${escapeHtml(order.customer)}<br>${escapeHtml(order.submitted)}</div>
             </td>
             <td>
-              <div class="cell-main">${escapeHtml(order.sku || "未填写")}</div>
-              <div class="cell-sub">数量 ${order.qty}，备注：${escapeHtml(order.note)}</div>
+              <div class="product-cell">
+                ${productImageHtml(order)}
+                <div class="product-copy">
+                  <div class="cell-main">${escapeHtml(order.sku || "未填写")}</div>
+                  <div class="spec-line">规格：${escapeHtml(order.spec || "未填写")}</div>
+                  <div class="cell-sub">数量 ${order.qty}，备注：${escapeHtml(order.note)}</div>
+                </div>
+              </div>
             </td>
             <td>
               <div class="money ${priceDifference > 0.02 ? "bad-price" : ""}">
@@ -1039,28 +1591,10 @@
 
     function exportResults() {
       const header = [
-        "订单号", "客户", "商品编码", "数量", "成交单价", "标准单价",
-        "库存", "逾期天数", "提交时间", "异常问题", "建议动作", "处理状态"
+        "订单号", "客户", "款式图", "商品编码", "规格", "数量",
+        "成交单价", "标准单价", "库存", "逾期天数", "提交时间",
+        "异常问题", "建议动作", "处理状态"
       ];
-
-      const lines = orders.map((order, index) => {
-        const issues = getIssues(order, index);
-        const status = getStatus(order.id, issues.length > 0);
-        return [
-          order.id,
-          order.customer,
-          order.sku || "未填写",
-          order.qty,
-          order.price.toFixed(2),
-          order.standardPrice.toFixed(2),
-          order.stock,
-          order.overdue,
-          order.submitted,
-          issues.map((issue) => issue.label).join("；") || "未发现异常",
-          getSuggestion(order, issues),
-          status.label
-        ].map(csvCell).join(",");
-      });
 
       downloadCsv("订单异常核查结果.csv", [
         header,
@@ -1070,7 +1604,9 @@
           return [
             order.id,
             order.customer,
+            order.image || "未配置",
             order.sku || "未填写",
+            order.spec || "未填写",
             order.qty,
             order.price.toFixed(2),
             order.standardPrice.toFixed(2),
@@ -1087,11 +1623,12 @@
 
     function downloadTemplate() {
       downloadCsv("订单导入模板.csv", [
-        ["订单号", "客户", "商品编码", "数量", "成交单价", "标准单价", "当前库存", "应收逾期天数", "提交时间", "备注"],
-        ["SO-DEMO-001", "C001 示例客户", "A1001", 80, 8.00, 8.00, 200, 0, "2026-12-03 10:00", "正常订单示例"],
-        ["SO-DEMO-002", "C002 示例客户", "B2001", 120, 13.00, 12.50, 60, 15, "2026-12-03 10:30", "价格、库存和账期均有异常"]
+        ["订单号", "款式图", "客户", "商品编码", "数量", "规格", "成交单价", "标准单价", "当前库存", "应收逾期天数", "提交时间", "备注"],
+        ["SO-DEMO-001", "SH-001_black.svg", "C001 示例客户", "A1001", 80, "黑色 / 38码", 8.00, 8.00, 200, 0, "2026-12-03 10:00", "正常订单示例"],
+        ["SO-DEMO-002", "SH-002_beige.svg", "C002 示例客户", "B2001", 120, "米白 / 40码", 13.00, 12.50, 60, 15, "2026-12-03 10:30", "价格、库存和账期均有异常"],
+        ["SO-DEMO-003", "SH-003_brown.svg|SH-003_brown_detail.svg|SH-003_brown_sole.svg", "C003 示例客户", "C3002", 20, "棕色 / 42码", 7.00, 7.00, 100, 0, "2026-12-03 11:00", "一组三张款式图"]
       ]);
-      showImportMessage("模板已下载。请用 Excel 或 WPS 打开填写，保存时选择 CSV 格式。", "success");
+      showImportMessage("模板已下载。同一规格有多张图时，请用竖线 | 分隔文件名。", "success");
     }
 
     function parseCsv(text) {
@@ -1162,6 +1699,7 @@
         "订单号", "客户", "商品编码", "数量", "成交单价", "标准单价",
         "当前库存", "应收逾期天数", "提交时间", "备注"
       ];
+      const optionalHeaders = ["款式图", "规格"];
       const headers = rows[0].map((header) => header.trim());
       const missingHeaders = expectedHeaders.filter((header) => !headers.includes(header));
 
@@ -1171,14 +1709,23 @@
       }
 
       const headerIndexes = Object.fromEntries(
-        expectedHeaders.map((header) => [header, headers.indexOf(header)])
+        [...expectedHeaders, ...optionalHeaders].map((header) => [header, headers.indexOf(header)])
       );
       const importedOrders = [];
       const errors = [];
 
       rows.slice(1).forEach((row, rowIndex) => {
         const sourceRowNumber = rowIndex + 2;
-        const value = (header) => (row[headerIndexes[header]] || "").trim();
+        const value = (header) => {
+          const headerIndex = headerIndexes[header];
+          return headerIndex >= 0 ? (row[headerIndex] || "").trim() : "";
+        };
+        const normalizeSubmitted = (submitted) => {
+          if (/^\d{8}$/.test(submitted)) {
+            return `${submitted.slice(0, 4)}-${submitted.slice(4, 6)}-${submitted.slice(6, 8)}`;
+          }
+          return submitted;
+        };
         const qty = Number(value("数量"));
         const price = Number(value("成交单价"));
         const standardPrice = Number(value("标准单价"));
@@ -1202,13 +1749,15 @@
         importedOrders.push({
           id: value("订单号"),
           customer: value("客户"),
+          image: value("款式图"),
           sku: value("商品编码"),
+          spec: value("规格"),
           qty,
           price,
           standardPrice,
           stock,
           overdue,
-          submitted: value("提交时间"),
+          submitted: normalizeSubmitted(value("提交时间")),
           note: value("备注")
         });
       });
@@ -1229,9 +1778,15 @@
     }
 
     rowsElement.addEventListener("click", (event) => {
-      const button = event.target.closest("button[data-action]");
-      if (!button) return;
-      saveStatus(button.dataset.id, button.dataset.action);
+      const thumbnail = event.target.closest(".order-thumbnail");
+      if (thumbnail) {
+        openGallery(thumbnail.dataset.orderId);
+        return;
+      }
+
+      const actionButton = event.target.closest("button[data-action]");
+      if (!actionButton) return;
+      saveStatus(actionButton.dataset.id, actionButton.dataset.action);
     });
 
     searchElement.addEventListener("input", render);
@@ -1246,6 +1801,96 @@
       } finally {
         fileInput.value = "";
       }
+    });
+    imageFolderInput.addEventListener("change", () => {
+      const imageFiles = [...imageFolderInput.files].filter((file) => file.type.startsWith("image/"));
+
+      Object.keys(localImageUrls).forEach((key) => {
+        if (localImageUrls[key].startsWith("blob:")) URL.revokeObjectURL(localImageUrls[key]);
+        delete localImageUrls[key];
+      });
+
+      imageFiles.forEach((file) => {
+        localImageUrls[file.name] = URL.createObjectURL(file);
+        localImageUrls[file.name.toLowerCase()] = localImageUrls[file.name];
+      });
+
+      render();
+      if (imageFiles.length) {
+        showImportMessage(`已读取 ${imageFiles.length} 张款式图。CSV 中的“款式图”文件名需要与图片名称完全一致。`, "success");
+      } else {
+        showImportMessage("没有找到图片文件。请选择包含 JPG、PNG、WEBP 或 SVG 图片的文件夹。", "error");
+      }
+      imageFolderInput.value = "";
+    });
+    missingImagesButton.addEventListener("click", async () => {
+      const referencedNames = [...new Set(
+        orders.flatMap((order) => getOrderImageNames(order))
+      )];
+
+      imageAuditList.innerHTML = "";
+      imageAuditSummary.className = "audit-summary pending";
+      imageAuditSummary.innerHTML = `
+        <strong>正在检查</strong>
+        正在读取当前订单引用的 ${referencedNames.length} 张款式图……
+      `;
+      imageAuditDialog.showModal();
+
+      if (!referencedNames.length) {
+        imageAuditSummary.className = "audit-summary error";
+        imageAuditSummary.innerHTML = `
+          <strong>没有可检查的图片</strong>
+          当前订单的“款式图”列为空，请先导入包含图片文件名的 CSV。
+        `;
+        return;
+      }
+
+      missingImagesButton.disabled = true;
+      missingImagesButton.textContent = "检查中……";
+      const results = await Promise.all(referencedNames.map((name) => new Promise((resolve) => {
+        const image = new Image();
+        let settled = false;
+        const finish = (loaded) => {
+          if (settled) return;
+          settled = true;
+          resolve({ name, loaded });
+        };
+        image.onload = () => finish(true);
+        image.onerror = () => finish(false);
+        image.src = getImageSourceByName(name);
+        window.setTimeout(() => finish(false), 8000);
+      })));
+
+      const missingNames = results.filter((result) => !result.loaded).map((result) => result.name);
+      if (missingNames.length) {
+        imageAuditSummary.className = "audit-summary error";
+        imageAuditSummary.innerHTML = `
+          <strong>发现 ${missingNames.length} 张缺失图片</strong>
+          共检查 ${referencedNames.length} 张，已找到 ${referencedNames.length - missingNames.length} 张。
+          请按下方文件名补充图片，或使用“导入款式图”重新选择文件夹。
+        `;
+      } else {
+        imageAuditSummary.className = "audit-summary success";
+        imageAuditSummary.innerHTML = `
+          <strong>全部图片均已找到</strong>
+          共检查 ${referencedNames.length} 张款式图，全部读取成功。
+        `;
+      }
+
+      imageAuditList.innerHTML = results
+        .sort((first, second) => Number(first.loaded) - Number(second.loaded))
+        .map((result) => `
+          <li class="audit-item ${result.loaded ? "" : "missing"}">
+            <span class="audit-mark">${result.loaded ? "✓" : "×"}</span>
+            <div>
+              <strong>${escapeHtml(result.name)}</strong>
+              <small>${result.loaded ? "图片已找到" : "未找到对应图片文件"}</small>
+            </div>
+          </li>
+        `).join("");
+
+      missingImagesButton.disabled = false;
+      missingImagesButton.textContent = "检查缺失图片";
     });
     document.getElementById("templateButton").addEventListener("click", downloadTemplate);
     document.getElementById("exportButton").addEventListener("click", exportResults);
@@ -1265,6 +1910,33 @@
       showImportMessage("人工处理记录已清空。", "success");
     });
     document.getElementById("runTestsButton").addEventListener("click", runSelfTests);
+    document.getElementById("dialogClose").addEventListener("click", () => imageDialog.close());
+    document.getElementById("imageAuditClose").addEventListener("click", () => imageAuditDialog.close());
+    dialogPrev.addEventListener("click", () => moveGallery(-1));
+    dialogNext.addEventListener("click", () => moveGallery(1));
+    dialogThumbs.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-gallery-index]");
+      if (!button) return;
+      galleryIndex = Number(button.dataset.galleryIndex);
+      renderGallery();
+    });
+    imageDialog.addEventListener("click", (event) => {
+      if (event.target === imageDialog) imageDialog.close();
+    });
+    imageAuditDialog.addEventListener("click", (event) => {
+      if (event.target === imageAuditDialog) imageAuditDialog.close();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (!imageDialog.open) return;
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        moveGallery(-1);
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        moveGallery(1);
+      }
+    });
 
     render();
     runSelfTests();
